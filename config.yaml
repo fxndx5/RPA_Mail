@@ -1,0 +1,29 @@
+email:
+  server: "imap.gmail.com"       # IMAP server (gmail, outlook: outlook.office365.com)
+  port: 993                       # 993 para SSL, 143 para STARTTLS
+  address: "tu_correo@gmail.com"  # Cuenta de correo a monitorear
+  password: "tu_contrasena"       # Contrasena o App Password (recomendado)
+  folder: "INBOX"                 # Carpeta del buzon a monitorear
+
+filters:
+  sender: ""                      # Filtrar por remitente exacto (vacio = todos)
+  subject_contains: ""            # Filtrar por palabra en el asunto (vacio = todos)
+  only_unread: false              # true = solo correos no leidos
+  since_last_run: true            # true = solo correos nuevos desde la ultima ejecucion
+
+schedule:
+  time: "08:00"                   # Hora de ejecucion diaria (HH:MM, formato 24h)
+  run_on_start: false             # true = ejecutar tambien al iniciar el proceso
+
+output:
+  directory: "./output"           # Directorio raiz de salida (relativo o absoluto)
+  file_prefix: "emails"           # Prefijo del archivo de indice CSV/JSON
+  format: "csv"                   # Formato del indice: csv | json
+  emails_subdir: "correos"        # Subdirectorio que contendra las carpetas por correo
+  render_pdf_as_images: true      # Convertir adjuntos PDF a imagenes PNG
+  pdf_dpi: 150                    # Resolucion PNG: 96 (baja) | 150 (media) | 300 (alta)
+  gmail_screenshots: true         # Capturar screenshot y PDF del correo en Gmail
+
+logging:
+  level: "INFO"                   # DEBUG | INFO | WARNING | ERROR
+  log_file: "./logs/rpa.log"      # Ruta del archivo de log persistente
